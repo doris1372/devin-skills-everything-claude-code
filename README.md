@@ -1,8 +1,11 @@
-# Devin Skills — Everything Claude Code (adapted)
+# Devin Skills — Claude Code ecosystem (adapted)
 
-Набор **Devin-скиллов** (`.agents/skills/`), адаптированных из плагина
+Набор **Devin-скиллов** (`.agents/skills/`), адаптированных из нескольких популярных
+ресурсов экосистемы Claude Code. Исходный базовый набор — из плагина
 [worldflowai/everything-claude-code](https://github.com/worldflowai/everything-claude-code)
-(оригинальный автор — [affaan-m](https://github.com/affaan-m/everything-claude-code)).
+(оригинальный автор — [affaan-m](https://github.com/affaan-m/everything-claude-code));
+остальные скиллы адаптированы из проектов сообщества — полный список в
+[RESOURCES.md](RESOURCES.md).
 
 Скиллы следуют открытому [Agent Skills standard](https://github.com/anthropics/skills) —
 формат `SKILL.md` с YAML-frontmatter, поэтому работают не только в Devin, но и в других
@@ -33,6 +36,8 @@ cp -r .agents/skills/<skill-name> <your-repo>/.agents/skills/
 
 ## Каталог скиллов
 
+### Базовые (из `everything-claude-code`)
+
 | Скилл | Когда активируется |
 |---|---|
 | [`coding-standards`](.agents/skills/coding-standards/SKILL.md) | Общие правила чистого кода TS/JS/React/Node (именование, иммутабельность, обработка ошибок, async/await, типы). |
@@ -43,6 +48,20 @@ cp -r .agents/skills/<skill-name> <your-repo>/.agents/skills/
 | [`verification-loop`](.agents/skills/verification-loop/SKILL.md) | Перед открытием PR: build → types → lint → tests → security scan → diff review. |
 | [`eval-harness`](.agents/skills/eval-harness/SKILL.md) | Eval-driven development для AI/LLM-фич (capability/regression/behavioral evals, pass@k). |
 | [`project-guidelines-example`](.agents/skills/project-guidelines-example/SKILL.md) | Шаблон project-specific скилла — архитектура, структура, тесты, деплой. |
+
+### Адаптированные из сообщества
+
+| Скилл | Источник | Когда активируется |
+|---|---|---|
+| [`karpathy-principles`](.agents/skills/karpathy-principles/SKILL.md) | [ddesmond/andrej-karpathy-skills](https://github.com/ddesmond/andrej-karpathy-skills) | Любая нетривиальная задача — 4 принципа против типичных ошибок LLM (неверные допущения, overengineering, посторонние правки, размытые цели). |
+| [`spec-driven-development`](.agents/skills/spec-driven-development/SKILL.md) | [gsd-build/get-shit-done](https://github.com/gsd-build/get-shit-done) | Фича/задача, где нужен явный спец перед кодом. Борьба с context rot через meta-prompting. |
+| [`agentic-methodology`](.agents/skills/agentic-methodology/SKILL.md) | [obra/superpowers](https://github.com/obra/superpowers) | Многочасовые/многодневные фичи: brainstorm → design → plan → subagent execution → TDD → review. |
+| [`prompt-engineering`](.agents/skills/prompt-engineering/SKILL.md) | [ThamJiaHe/claude-prompt-engineering-guide](https://github.com/ThamJiaHe/claude-prompt-engineering-guide) | Написание system prompts, описания MCP-инструментов, отладка поведения LLM. |
+| [`repomix-usage`](.agents/skills/repomix-usage/SKILL.md) | [yamadashy/repomix](https://github.com/yamadashy/repomix) | Когда нужно упаковать весь кодбейс в один файл для подачи в LLM с большим контекстом. |
+| [`design-systems`](.agents/skills/design-systems/SKILL.md) | [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | UI-разработка в стиле Stripe/Linear/Notion/Apple через готовые `DESIGN.md`. |
+| [`best-practices`](.agents/skills/best-practices/SKILL.md) | [shanraisshan/claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice) | Общий чек-лист best practices — setup проекта, prompting, тесты, git-workflow, безопасность. |
+
+Полный каталог всех адаптированных и линкуемых ресурсов → [RESOURCES.md](RESOURCES.md).
 
 ## Что не перенесено из оригинала
 
